@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bundled user-supplied Anek Bangla (Unicode Bengali — Primary Default Font) */
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/AnekBangla-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/AnekBangla-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/AnekBangla-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/AnekBangla-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bundled user-supplied SutonnyMJ (Legacy ANSI/Bijoy encoding). */
+@font-face {
+  font-family: 'SutonnyMJ';
+  src: url('/fonts/SutonnyMJ_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bd-green: #006a4e;
+  --bd-green-hover: #00523c;
+  --bd-green-soft: #e6f4ef;
+  --bd-red: #e6273e;
+  --bd-red-soft: #feecee;
+  --bd-surface: #f4f7f6;
+  --bd-card: #ffffff;
+  --bd-border: #dce6e2;
+  --bd-text: #0f172a;
+  --bd-muted: #475569;
+  --bd-font-scale: 1;
+}
+
+.dark {
+  --bd-green: #22b58e;
+  --bd-green-hover: #1a9474;
+  --bd-green-soft: rgba(34, 181, 142, 0.14);
+  --bd-red: #ff5468;
+  --bd-red-soft: rgba(255, 84, 104, 0.16);
+  --bd-surface: #09111b;
+  --bd-card: #101b29;
+  --bd-border: #1e2d3f;
+  --bd-text: #f8fafc;
+  --bd-muted: #94a3b8;
+}
+
+html {
+  font-size: calc(16px * var(--bd-font-scale));
+  scroll-behavior: smooth;
+  font-family: 'Anek Bangla', 'Inter', system-ui, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea,
+.leaflet-container,
+.recharts-wrapper {
+  font-family: 'Anek Bangla', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bd-surface);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(0, 106, 78, 0.06) 0px, transparent 48%),
+    radial-gradient(at 100% 8%, rgba(244, 42, 65, 0.04) 0px, transparent 40%);
+  color: var(--bd-text);
+  font-family: 'Anek Bangla', 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(34, 181, 142, 0.08) 0px, transparent 48%),
+    radial-gradient(at 100% 8%, rgba(255, 84, 104, 0.05) 0px, transparent 40%);
+}
+
+html[lang='en'] body {
+  font-family: 'Inter', 'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Flaticon alignment helper */
+i.fi::before {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Leaflet map dark mode polish (skip inversion on real satellite imagery) */
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}
+.dark .satellite-mode .leaflet-tile-pane {
+  filter: brightness(90%) contrast(105%) saturate(108%);
+}
+.bd-div-label-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Optional SutonnyMJ preview class (for Bijoy legacy strings) */
+.font-sutonny-preview {
+  font-family: 'SutonnyMJ', monospace;
+}
+
+/* Explicit SutonnyMJ font mode toggled from Accessibility / Typography drawer */
+html.font-sutonny-mode body {
+  font-family: 'SutonnyMJ', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+}
+
+/* Interactive Card Micro-Interactions */
+@layer components {
+  .portal-card {
+    @apply rounded-2xl border border-bd-border bg-bd-card shadow-sm transition-all duration-300 hover:shadow-xl;
+  }
+  .portal-card:hover {
+    border-color: rgba(0, 106, 78, 0.35);
+  }
+  .dark .portal-card:hover {
+    border-color: rgba(34, 181, 142, 0.45);
+  }
+  .interactive-tile {
+    @apply rounded-xl border border-bd-border bg-bd-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-bd-green hover:bg-bd-card hover:shadow-lg active:translate-y-0;
+  }
+  .icon-badge {
+    @apply inline-flex items-center justify-center rounded-xl transition-transform duration-200;
+  }
+}
+
+/* Subtle Hero Pattern */
+.hero-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Keyframe Animations */
+@keyframes bd-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bd-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes bd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bd-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 42, 65, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(244, 42, 65, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 42, 65, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: bd-marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-float {
+  animation: bd-float 3.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: bd-fade-in 0.25s ease-out both;
+}
+
+.animate-sos-pulse {
+  animation: bd-pulse-ring 2.2s infinite;
+}
+
+/* Accessibility Modes */
+html.a11y-monochrome {
+  filter: grayscale(100%);
+}
+
+html.a11y-invert {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+html.a11y-monochrome.a11y-invert {
+  filter: grayscale(100%) invert(100%) hue-rotate(180deg);
+}
+
+html.a11y-large-cursor,
+html.a11y-large-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M5 3l14 9-6 1.5L10 20z'/%3E%3C/svg%3E") 4 4, auto !important;
+}
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links button[data-link='true'] {
+  outline: 2px solid #eab308 !important;
+  outline-offset: 2px !important;
+  background-color: #fef08a !important;
+  color: #0f172a !important;
+  text-decoration: underline !important;
+  border-radius: 4px;
+}
+
+html.a11y-highlight-links a *,
+html.a11y-highlight-links button[data-link='true'] * {
+  color: #0f172a !important;
+}
+
+html.dark.a11y-highlight-links a,
+html.dark.a11y-highlight-links button[data-link='true'] {
+  outline: 2px solid #facc15 !important;
+  background-color: rgba(250, 204, 21, 0.22) !important;
+  color: #fef9c3 !important;
+}
+
+html.dark.a11y-highlight-links a *,
+html.dark.a11y-highlight-links button[data-link='true'] * {
+  color: #fef9c3 !important;
+}
+
+html.a11y-highlight-headings h1,
+html.a11y-highlight-headings h2,
+html.a11y-highlight-headings h3,
+html.a11y-highlight-headings h4 {
+  outline: 2px dashed var(--bd-green) !important;
+  outline-offset: 3px !important;
+  background-color: #e6f4ef !important;
+  color: #0f172a !important;
+  border-radius: 6px;
+}
+
+html.a11y-highlight-headings h1 *,
+html.a11y-highlight-headings h2 *,
+html.a11y-highlight-headings h3 *,
+html.a11y-highlight-headings h4 * {
+  color: #0f172a !important;
+}
+
+html.dark.a11y-highlight-headings h1,
+html.dark.a11y-highlight-headings h2,
+html.dark.a11y-highlight-headings h3,
+html.dark.a11y-highlight-headings h4 {
+  outline: 2px dashed #22b58e !important;
+  background-color: rgba(34, 181, 142, 0.2) !important;
+  color: #f8fafc !important;
+}
+
+html.dark.a11y-highlight-headings h1 *,
+html.dark.a11y-highlight-headings h2 *,
+html.dark.a11y-highlight-headings h3 *,
+html.dark.a11y-highlight-headings h4 * {
+  color: #f8fafc !important;
+}
+
+html.a11y-dyslexia body {
+  letter-spacing: 0.06em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.95 !important;
+}
+
+/* Lite / Low-Bandwidth Mode */
+html.lite-mode *,
+html.lite-mode *::before,
+html.lite-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+html.lite-mode .lite-hide {
+  display: none !important;
+}
+
+html.lite-mode .shadow-lg,
+html.lite-mode .shadow-xl,
+html.lite-mode .shadow-2xl {
+  box-shadow: none !important;
+}
+
+/* Focus visibility for WCAG 2.1 AA */
+:focus-visible {
+  outline: 3px solid var(--bd-green);
+  outline-offset: 2px;
+}
+
+/* Skip navigation link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--bd-green);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reading guide bar */
+.reading-guide-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: rgba(254, 240, 138, 0.22);
+  border-top: 2px solid #eab308;
+  border-bottom: 2px solid #eab308;
+  pointer-events: none;
+  z-index: 9990;
+  transform: translateY(-50%);
+}
+
+/* Print helpers */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
